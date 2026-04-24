@@ -42,7 +42,7 @@ class ProfileController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'username' => 'required|string',
+            'username' => 'required|string|unique:profiles,username',
         ]);
 
         $username = strtolower(trim(str_replace('@', '', $request->username)));
